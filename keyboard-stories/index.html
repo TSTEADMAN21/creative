@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyboard Stories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Story Selection Screen -->
+  <div id="screen-select" class="screen active">
+    <h1>📚 Keyboard Stories</h1>
+    <p class="subtitle">Type your way through a classic tale!</p>
+    <div class="story-cards">
+      <div class="story-card" onclick="selectStory('pigs')">
+        <div class="story-icon">🐷</div>
+        <h2>The Three Little Pigs</h2>
+        <p>Help the pigs outsmart the big bad wolf!</p>
+        <div class="difficulty">⭐ Beginner</div>
+      </div>
+      <div class="story-card" onclick="selectStory('tortoise')">
+        <div class="story-icon">🐢</div>
+        <h2>The Tortoise and the Hare</h2>
+        <p>Can slow and steady really win the race?</p>
+        <div class="difficulty">⭐⭐ Medium</div>
+      </div>
+      <div class="story-card" onclick="selectStory('jack')">
+        <div class="story-icon">🌱</div>
+        <h2>Jack and the Beanstalk</h2>
+        <p>Climb to the clouds and outsmart the giant!</p>
+        <div class="difficulty">⭐⭐⭐ Advanced</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Screen -->
+  <div id="screen-game" class="screen">
+    <div class="game-header">
+      <button class="btn-back" onclick="goBack()">← Stories</button>
+      <h2 id="story-title"></h2>
+      <div class="progress-wrap">
+        <div class="progress-label" id="progress-label">0%</div>
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="story-container">
+      <div id="story-text" class="story-text"></div>
+
+      <div id="typing-area" class="typing-area">
+        <div class="word-hint" id="word-hint"></div>
+        <input
+          type="text"
+          id="word-input"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          placeholder="Type the missing word…"
+        >
+        <div id="feedback" class="feedback"></div>
+      </div>
+
+      <div id="story-complete" class="story-complete hidden">
+        <div class="complete-icon">🎉</div>
+        <h2>Amazing job!</h2>
+        <p>You finished the whole story!</p>
+        <button class="btn-primary" onclick="goBack()">Try Another Story</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Home Row Drill Overlay -->
+  <div id="drill-overlay" class="drill-overlay hidden">
+    <div class="drill-box">
+      <h2>🖐️ Home Row Check!</h2>
+      <p>Time to check your hand position on the keyboard.</p>
+
+      <div class="keyboard-visual">
+        <div class="keyboard-row">
+          <div class="key sm">Q</div><div class="key sm">W</div><div class="key sm">E</div>
+          <div class="key sm">R</div><div class="key sm">T</div><div class="key sm">Y</div>
+          <div class="key sm">U</div><div class="key sm">I</div><div class="key sm">O</div>
+          <div class="key sm">P</div>
+        </div>
+        <div class="keyboard-row">
+          <div class="key home left"  id="key-a">A</div>
+          <div class="key home left"  id="key-s">S</div>
+          <div class="key home left"  id="key-d">D</div>
+          <div class="key home left"  id="key-f">F <span class="bump"></span></div>
+          <div class="key sm">G</div>
+          <div class="key sm">H</div>
+          <div class="key home right" id="key-j">J <span class="bump"></span></div>
+          <div class="key home right" id="key-k">K</div>
+          <div class="key home right" id="key-l">L</div>
+          <div class="key home right" id="key-semi">;</div>
+        </div>
+        <div class="keyboard-row">
+          <div class="key sm wide">Z</div><div class="key sm">X</div><div class="key sm">C</div>
+          <div class="key sm">V</div><div class="key sm">B</div><div class="key sm">N</div>
+          <div class="key sm">M</div>
+        </div>
+      </div>
+
+      <div class="hand-labels">
+        <span class="hand-label left">👈 Left: ASDF</span>
+        <span class="hand-label right">Right: JKL; 👉</span>
+      </div>
+
+      <div class="drill-progress">
+        <div id="drill-phase-text" class="drill-phase-text"></div>
+        <div class="drill-dots" id="drill-dots"></div>
+        <div id="drill-seq-display" class="drill-seq-display"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti -->
+  <div id="celebration" class="celebration hidden"></div>
+
+  <script src="stories.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
